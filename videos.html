@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Videos - BF JOKER TAMIL</title>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .page-header {
+            padding: 150px 10% 50px;
+            text-align: center;
+        }
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            background: transparent;
+            color: var(--text-white);
+            border: 1px solid var(--text-gray);
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .filter-btn.active, .filter-btn:hover {
+            border-color: var(--primary-red);
+            color: var(--primary-red);
+            box-shadow: 0 0 10px rgba(255, 0, 60, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+
+    <!-- Particles Background -->
+    <div id="particles-js"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo interactive">
+            <img src="assets/images/logo.png" alt="BF JOKER Logo" onerror="this.src='https://via.placeholder.com/150x50/ff003c/ffffff?text=BF+JOKER'">
+        </a>
+        <div class="hamburger interactive"><i class="fa-solid fa-bars"></i></div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="interactive">Home</a></li>
+            <li><a href="videos.html" class="active interactive">Videos</a></li>
+            <li><a href="about.html" class="interactive">About</a></li>
+            <li><a href="community.html" class="interactive">Community</a></li>
+                    <li><a href="game.html" class="interactive">Games</a></li>
+        </ul>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1 class="section-title">All Videos</h1>
+        <div class="filter-buttons">
+            <button class="filter-btn active interactive" data-filter="all">Latest</button>
+            <a href="https://www.youtube.com/channel/UCIJNbgUdV1-lRe5KedDnRmg/videos" target="_blank" class="filter-btn interactive">View on YouTube</a>
+        </div>
+    </section>
+
+    <!-- Video Grid -->
+    <section class="section" style="padding-top: 0;">
+        <div class="video-grid" id="all-videos-grid">
+            <p style="text-align: center; width: 100%; color: var(--primary-red);">Loading latest videos...</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div>
+                <a href="index.html" class="footer-logo interactive">
+                    <img src="assets/images/logo.png" alt="BF JOKER Logo" onerror="this.src='https://via.placeholder.com/150x50/ff003c/ffffff?text=BF+JOKER'">
+                </a>
+                <p class="footer-desc">High Energy Tamil Gaming Content.</p>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html" class="interactive">Home</a></li>
+                    <li><a href="videos.html" class="interactive">Videos</a></li>
+                    <li><a href="about.html" class="interactive">About</a></li>
+                    <li><a href="community.html" class="interactive">Community</a></li>
+                    <li><a href="game.html" class="interactive">Games</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-social">
+                <h4>Connect</h4>
+                <div class="social-icons">
+                    <a href="https://www.youtube.com/@BF_JOKER_TAMIL" target="_blank" class="interactive"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="https://www.instagram.com/bf_joker_tamil" class="interactive"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://discord.gg/ZV8GMzKpPh" class="interactive"><i class="fa-brands fa-discord"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 BF JOKER TAMIL. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <a href="#" class="scroll-top interactive"><i class="fa-solid fa-arrow-up"></i></a>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <!-- Config and Main JS -->
+    <script type="module" src="/assets/js/main.js"></script>
+</body>
+</html>

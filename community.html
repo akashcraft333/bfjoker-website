@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community - BF JOKER TAMIL</title>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .community-section {
+            padding: 150px 10% 100px;
+            text-align: center;
+        }
+        .community-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+        .community-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 50px 30px;
+            transition: var(--transition);
+            text-decoration: none;
+            color: var(--text-white);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            
+            background: #2a2a2a;
+        }
+        .community-card.comm-discord {
+            border-color: rgba(88, 101, 242, 0.3);
+        }
+        .community-card.comm-discord:hover {
+            border-color: #5865F2;
+            box-shadow: 0 10px 30px rgba(88, 101, 242, 0.4);
+            transform: translateY(-10px);
+        }
+        .community-card.comm-instagram {
+            border-color: rgba(225, 48, 108, 0.3);
+        }
+        .community-card.comm-instagram:hover {
+            border-color: #E1306C;
+            box-shadow: 0 10px 30px rgba(225, 48, 108, 0.4);
+            transform: translateY(-10px);
+        }
+        .community-card.comm-youtube {
+            border-color: rgba(255, 0, 0, 0.3);
+        }
+        .community-card.comm-youtube:hover {
+            border-color: #FF0000;
+            box-shadow: 0 10px 30px rgba(255, 0, 0, 0.4);
+            transform: translateY(-10px);
+        }
+        .community-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        .comm-discord .community-icon { color: #5865F2; }
+        .comm-instagram .community-icon { color: #E1306C; }
+        .comm-youtube .community-icon { color: #FF0000; }
+        
+        .community-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+        .community-desc {
+            color: #ffffff;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+
+    <!-- Particles Background -->
+    <div id="particles-js"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo interactive">
+            <img src="assets/images/logo.png" alt="BF JOKER Logo" onerror="this.src='https://via.placeholder.com/150x50/ff003c/ffffff?text=BF+JOKER'">
+        </a>
+        <div class="hamburger interactive"><i class="fa-solid fa-bars"></i></div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="interactive">Home</a></li>
+            <li><a href="videos.html" class="interactive">Videos</a></li>
+            <li><a href="about.html" class="interactive">About</a></li>
+            <li><a href="community.html" class="active interactive">Community</a></li>
+            <li><a href="game.html" class="interactive" style="color:var(--primary-red); text-shadow:0 0 10px rgba(255,0,60,0.5);">Games</a></li>
+        </ul>
+    </nav>
+
+    <!-- Community Section -->
+    <section class="community-section">
+        <h1 class="section-title" style="margin-bottom: 20px;">Join the BF Joker Family</h1>
+        <p class="hero-desc" style="max-width: 600px; margin: 0 auto;">Connect with thousands of other gamers, participate in exclusive events, and never miss an update.</p>
+        
+        <div class="community-grid">
+            <a href="https://www.youtube.com/@BF_JOKER_TAMIL" target="_blank" class="community-card comm-youtube interactive">
+                <i class="fa-brands fa-youtube community-icon"></i>
+                <h3 class="community-title">YouTube</h3>
+                <p class="community-desc">Subscribe for the latest Minecraft videos, streams, and shorts.</p>
+            </a>
+            
+            <a href="https://discord.gg/ZV8GMzKpPh" target="_blank" class="community-card comm-discord interactive">
+                <i class="fa-brands fa-discord community-icon"></i>
+                <h3 class="community-title">Discord</h3>
+                <p class="community-desc">Join our official server to chat, play games together, and enter giveaways.</p>
+            </a>
+            
+            <a href="https://www.instagram.com/bf_joker_tamil" target="_blank" class="community-card comm-instagram interactive">
+                <i class="fa-brands fa-instagram community-icon"></i>
+                <h3 class="community-title">Instagram</h3>
+                <p class="community-desc">Follow for behind the scenes, quick updates, and life outside Minecraft.</p>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div>
+                <a href="index.html" class="footer-logo interactive">
+                    <img src="assets/images/logo.png" alt="BF JOKER Logo" onerror="this.src='https://via.placeholder.com/150x50/ff003c/ffffff?text=BF+JOKER'">
+                </a>
+                <p class="footer-desc">High Energy Tamil Gaming Content.</p>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html" class="interactive">Home</a></li>
+                    <li><a href="videos.html" class="interactive">Videos</a></li>
+                    <li><a href="about.html" class="interactive">About</a></li>
+                    <li><a href="community.html" class="interactive">Community</a></li>
+                    <li><a href="game.html" class="interactive">Games</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-social">
+                <h4>Connect</h4>
+                <div class="social-icons">
+                    <a href="https://www.youtube.com/@BF_JOKER_TAMIL" target="_blank" class="interactive"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="https://www.instagram.com/bf_joker_tamil" class="interactive"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://discord.gg/ZV8GMzKpPh" class="interactive"><i class="fa-brands fa-discord"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 BF JOKER TAMIL. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <a href="#" class="scroll-top interactive"><i class="fa-solid fa-arrow-up"></i></a>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <!-- Config and Main JS -->
+    <script type="module" src="/assets/js/main.js"></script>
+    
+    
+</body>
+</html>

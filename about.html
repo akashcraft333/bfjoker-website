@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - BF JOKER TAMIL</title>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .about-section {
+            padding: 150px 10% 100px;
+        }
+        .about-card {
+            background: #2a2a2a;
+            border: 1px solid rgba(255, 0, 60, 0.2);
+            border-radius: 30px;
+            padding: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+            transition: var(--transition);
+        }
+        .about-card:hover {
+            border-color: rgba(255, 0, 60, 0.5);
+            box-shadow: 0 0 40px rgba(255, 0, 60, 0.2);
+        }
+        .about-content {
+            flex: 1;
+            max-width: 600px;
+        }
+        .about-title {
+            font-size: 3rem;
+            color: var(--primary-red);
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px rgba(255, 0, 60, 0.4);
+        }
+        .about-desc {
+            font-size: 1.5rem;
+            color: #ffffff;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+        .about-image {
+            flex: 1;
+            text-align: center;
+        }
+        .about-image img {
+            max-height: 400px;
+            filter: drop-shadow(0 0 20px rgba(255, 0, 60, 0.5));
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @media (max-width: 992px) {
+            .about-card {
+                flex-direction: column;
+                text-align: center;
+                padding: 40px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+
+    <!-- Particles Background -->
+    <div id="particles-js"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo interactive">
+            <img src="assets/images/logo.png" alt="BF JOKER Logo" onerror="this.src='https://via.placeholder.com/150x50/ff003c/ffffff?text=BF+JOKER'">
+        </a>
+        <div class="hamburger interactive"><i class="fa-solid fa-bars"></i></div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="interactive">Home</a></li>
+            <li><a href="videos.html" class="interactive">Videos</a></li>
+            <li><a href="about.html" class="active interactive">About</a></li>
+            <li><a href="community.html" class="interactive">Community</a></li>
+                    <li><a href="game.html" class="interactive">Games</a></li>
+        </ul>
+    </nav>
+
+    <!-- About Section -->
+    <section class="about-section">
+        <div class="about-card">
+            <div class="about-content">
+                <h1 class="about-title">Who is BF Joker?</h1>
+                <p class="about-desc">
+                    A high-energy Tamil Minecraft creator bringing competitive gameplay, chaotic fun, and pure entertainment to every upload.
+                    With a passion for gaming and a unique style, BF JOKER TAMIL has built a strong community of gamers who enjoy top-tier content.
+                </p>
+                <div class="hero-stats" style="margin-top: 30px; justify-content: flex-start;">
+                    <div class="stat-item">
+                        <div class="stat-num" data-target="48700" style="font-size: 2rem;">0</div>
+                        <div class="stat-label">Subscribers</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-num" data-target="10550863" style="font-size: 2rem;">0</div>
+                        <div class="stat-label">Views</div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image">
+                <img src="assets/images/skin.png" alt="Minecraft Skin" onerror="this.src='https://via.placeholder.com/200x400/1a1a1a/ff003c?text=Skin'">
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section class="section">
+        <div class="cta-section">
+            <h2 class="cta-title">Ready to Join the Chaos?</h2>
+            <p class="cta-desc">Subscribe for intense Minecraft gameplay, crazy challenges, and non-stop Tamil entertainment.</p>
+            <a href="https://www.youtube.com/@BF_JOKER_TAMIL" target="_blank" class="btn btn-primary interactive">Watch on YouTube</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div>
+                <a href="index.html" class="footer-logo interactive">
+                    <img src="assets/images/logo.png" alt="BF JOKER Logo" onerror="this.src='https://via.placeholder.com/150x50/ff003c/ffffff?text=BF+JOKER'">
+                </a>
+                <p class="footer-desc">High Energy Tamil Gaming Content.</p>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html" class="interactive">Home</a></li>
+                    <li><a href="videos.html" class="interactive">Videos</a></li>
+                    <li><a href="about.html" class="interactive">About</a></li>
+                    <li><a href="community.html" class="interactive">Community</a></li>
+                    <li><a href="game.html" class="interactive">Games</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-social">
+                <h4>Connect</h4>
+                <div class="social-icons">
+                    <a href="https://www.youtube.com/@BF_JOKER_TAMIL" target="_blank" class="interactive"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="https://www.instagram.com/bf_joker_tamil" class="interactive"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://discord.gg/ZV8GMzKpPh" class="interactive"><i class="fa-brands fa-discord"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 BF JOKER TAMIL. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <a href="#" class="scroll-top interactive"><i class="fa-solid fa-arrow-up"></i></a>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <!-- Config and Main JS -->
+    <script type="module" src="/assets/js/main.js"></script>
+    
+    
+</body>
+</html>

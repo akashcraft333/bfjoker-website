@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Snake - BF JOKER TAMIL</title>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    
+    <style>
+        .game-section {
+            padding: 120px 5% 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .game-container {
+            display: flex;
+            gap: 40px;
+            max-width: 1200px;
+            width: 100%;
+            justify-content: center;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+
+        /* Canvas Wrapper */
+        .canvas-wrapper {
+            position: relative;
+            background: rgba(10, 10, 10, 0.9);
+            border: 2px solid var(--primary-red);
+            border-radius: 10px;
+            box-shadow: 0 0 30px rgba(255, 0, 60, 0.3);
+            padding: 10px;
+            backdrop-filter: blur(5px);
+        }
+
+        canvas {
+            background-color: #000;
+            border-radius: 5px;
+            display: block;
+        }
+
+        /* UI Overlays */
+        .game-overlay {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            background: rgba(0, 0, 0, 0.85);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-radius: 5px;
+            z-index: 10;
+            text-align: center;
+        }
+
+        .game-overlay.hidden {
+            display: none;
+        }
+
+        .game-title {
+            font-size: 3rem;
+            color: var(--primary-red);
+            text-shadow: 0 0 20px rgba(255, 0, 60, 0.8);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            font-weight: 900;
+        }
+
+        .score-display {
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 20px;
+        }
+        
+        .score-display span {
+            color: var(--primary-red);
+            font-weight: bold;
+        }
+
+        .player-input {
+            padding: 10px 15px;
+            border-radius: 5px;
+            border: 1px solid var(--primary-red);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            text-align: center;
+            outline: none;
+            box-shadow: 0 0 10px rgba(255, 0, 60, 0.2);
+            transition: var(--transition);
+        }
+
+        .player-input:focus {
+            box-shadow: 0 0 20px rgba(255, 0, 60, 0.6);
+        }
+
+        /* Leaderboard */
+        .leaderboard-panel {
+            background: rgba(15, 15, 15, 0.9);
+            border: 1px solid rgba(255, 0, 60, 0.3);
+            border-radius: 10px;
+            padding: 30px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .leaderboard-panel h2 {
+            color: var(--primary-red);
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px rgba(255, 0, 60, 0.4);
+        }
+
+        .lb-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .lb-table th, .lb-table td {
+            padding: 12px 10px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .lb-table th {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .lb-table tr:nth-child(1) td {
+            color: #FFD700; /* Gold */
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .lb-table tr:nth-child(2) td {
+            color: #C0C0C0; /* Silver */
+            font-weight: bold;
+        }
+
+        .lb-table tr:nth-child(3) td {
+            color: #cd7f32; /* Bronze */
+            font-weight: bold;
+        }
+        
+        /* Mobile Controls */
+        .mobile-controls {
+            display: none;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+            width: 200px;
+        }
+        
+        .mobile-btn {
+            background: rgba(255, 0, 60, 0.2);
+            border: 1px solid var(--primary-red);
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .mobile-btn:active {
+            background: var(--primary-red);
+        }
+        
+        .btn-up { grid-column: 2; }
+        .btn-left { grid-column: 1; grid-row: 2; }
+        .btn-down { grid-column: 2; grid-row: 2; }
+        .btn-right { grid-column: 3; grid-row: 2; }
+
+        @media (max-width: 900px) {
+            .mobile-controls {
+                display: grid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+
+    <!-- Particles Background -->
+    <div id="particles-js"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo interactive">
+            <img src="assets/images/logo.png" alt="BF JOKER Logo" onerror="this.src='https://via.placeholder.com/150x50/ff003c/ffffff?text=BF+JOKER'">
+        </a>
+        <div class="hamburger interactive"><i class="fa-solid fa-bars"></i></div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="interactive">Home</a></li>
+            <li><a href="videos.html" class="interactive">Videos</a></li>
+            <li><a href="about.html" class="interactive">About</a></li>
+            <li><a href="community.html" class="interactive">Community</a></li>
+            <li><a href="game.html" class="active interactive" style="color:var(--primary-red); text-shadow:0 0 10px rgba(255,0,60,0.5);">Games</a></li>
+        </ul>
+    </nav>
+
+    <!-- Game Section -->
+    <section class="game-section">
+        <h1 class="section-title glow-text" style="margin-bottom: 20px;">Neon Snake</h1>
+        <p class="hero-desc" style="text-align:center; margin-bottom: 40px;">Survive the neon grid. Claim the #1 spot.</p>
+
+        <div class="game-container">
+            <!-- Canvas -->
+            <div class="canvas-wrapper">
+                <canvas id="gameCanvas" width="400" height="400" style="max-width: 100%; height: auto;"></canvas>
+                
+                <!-- Start Screen Overlay -->
+                <div id="startScreen" class="game-overlay">
+                    <h2 class="game-title">SNAKE</h2>
+                    <p style="color:var(--text-white); margin-bottom: 15px;">Login or Register to Play</p>
+                    <input type="text" id="playerName" class="player-input interactive" placeholder="Username" maxlength="15" style="margin-bottom:10px;">
+                    <input type="password" id="playerPassword" class="player-input interactive" placeholder="Password" style="margin-bottom:20px;">
+                    <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+                        <button id="loginBtn" class="btn btn-primary interactive">LOGIN</button>
+                        <button id="registerBtn" class="btn btn-outline interactive">REGISTER</button>
+                    </div>
+                    <p id="authError" style="color:var(--primary-red); margin-top:15px; font-size:0.9rem;"></p>
+                </div>
+
+                <!-- Game Over Overlay -->
+                <div id="gameOverScreen" class="game-overlay hidden">
+                    <h2 class="game-title" style="font-size: 2.5rem;">GAME OVER</h2>
+                    <p class="score-display">Final Score: <span id="finalScore">0</span></p>
+                    <p id="saveStatus" style="color: var(--text-gray); margin-bottom: 15px; font-size: 0.9rem;"></p>
+                    <button id="restartBtn" class="btn btn-primary interactive" style="margin-bottom: 10px;">PLAY AGAIN</button>
+                </div>
+            </div>
+
+            <!-- Leaderboard -->
+            <div class="leaderboard-panel">
+                <h2><i class="fa-solid fa-trophy"></i> Top 10 Highscores</h2>
+                <table class="lb-table">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Player</th>
+                            <th>Score</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboardBody">
+                        <tr><td colspan="3" style="text-align:center;">Loading scores...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Mobile Controls -->
+        <div class="mobile-controls">
+            <div class="mobile-btn btn-up interactive" id="btnUp"><i class="fa-solid fa-arrow-up"></i></div>
+            <div class="mobile-btn btn-left interactive" id="btnLeft"><i class="fa-solid fa-arrow-left"></i></div>
+            <div class="mobile-btn btn-down interactive" id="btnDown"><i class="fa-solid fa-arrow-down"></i></div>
+            <div class="mobile-btn btn-right interactive" id="btnRight"><i class="fa-solid fa-arrow-right"></i></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div>
+                <a href="index.html" class="footer-logo interactive">
+                    <img src="assets/images/logo.png" alt="BF JOKER Logo" onerror="this.src='https://via.placeholder.com/150x50/ff003c/ffffff?text=BF+JOKER'">
+                </a>
+                <p class="footer-desc">High Energy Tamil Gaming Content.</p>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html" class="interactive">Home</a></li>
+                    <li><a href="videos.html" class="interactive">Videos</a></li>
+                    <li><a href="about.html" class="interactive">About</a></li>
+                    <li><a href="community.html" class="interactive">Community</a></li>
+                    <li><a href="game.html" class="interactive">Games</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-social">
+                <h4>Connect</h4>
+                <div class="social-icons">
+                    <a href="https://www.youtube.com/@BF_JOKER_TAMIL" target="_blank" class="interactive"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="https://www.instagram.com/bf_joker_tamil" target="_blank" class="interactive"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://discord.gg/ZV8GMzKpPh" target="_blank" class="interactive"><i class="fa-brands fa-discord"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 BF JOKER TAMIL. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script type="module" src="/assets/js/main.js"></script>
+    
+    <!-- Game Logic -->
+    <script type="module" src="/assets/js/snake.js"></script>
+</body>
+</html>
