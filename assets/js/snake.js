@@ -72,7 +72,7 @@ function initGame() {
         { x: 10, y: 11 },
         { x: 10, y: 12 }
     ];
-    velocity = { x: 0, y: -1 };
+    velocity = { x: 0, y: 0 };
     score = 0;
     spawnFood();
 }
@@ -144,6 +144,9 @@ function gameLoop() {
 }
 
 function update() {
+    // Wait for player to press a key before moving
+    if (velocity.x === 0 && velocity.y === 0) return;
+    
     // Move snake
     const head = { x: snake[0].x + velocity.x, y: snake[0].y + velocity.y };
     
@@ -339,10 +342,21 @@ document.addEventListener('keydown', e => {
 });
 
 // Mobile Controls
-document.getElementById('btnUp')?.addEventListener('click', () => changeDirection(0, -1));
-document.getElementById('btnDown')?.addEventListener('click', () => changeDirection(0, 1));
-document.getElementById('btnLeft')?.addEventListener('click', () => changeDirection(-1, 0));
-document.getElementById('btnRight')?.addEventListener('click', () => changeDirection(1, 0));
+const bindMobileBtn = (id, vx, vy) => {
+    const btn = document.getElementById(id);
+    if (!btn) return;
+    const handler = (e) => {
+        if(e.type === 'touchstart') e.preventDefault(); // Prevent double-tap zoom
+        changeDirection(vx, vy);
+    };
+    btn.addEventListener('touchstart', handler, {passive: false});
+    btn.addEventListener('click', handler);
+};
+
+bindMobileBtn('btnUp', 0, -1);
+bindMobileBtn('btnDown', 0, 1);
+bindMobileBtn('btnLeft', -1, 0);
+bindMobileBtn('btnRight', 1, 0);
 
 // Button Events
 if (loginBtn) loginBtn.addEventListener('click', () => handleAuth('login'));
